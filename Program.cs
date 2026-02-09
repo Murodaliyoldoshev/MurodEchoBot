@@ -1,54 +1,64 @@
-﻿using System;
-using System.Threading;
-using System.Threading.Tasks;
-using Telegram.Bot;
+﻿using Telegram.Bot;
 using Telegram.Bot.Polling;
 using Telegram.Bot.Types;
+using Telegram.Bot.Types.Enums;
+
+namespace MurodEchoBot;
 
 class Program
 {
+  
     private static readonly string Token = "8595258461:AAF87pKGDabPkBxiaNaw_bHCCLHa1e4rb70";
 
     static async Task Main()
     {
-        var bot = new TelegramBotClient(Token);
+        var botClient = new TelegramBotClient(Token);
 
-        try
+        using var cts = new CancellationTokenSource();
+
+       
+        var receiverOptions = new ReceiverOptions
         {
-            var me = await bot.GetMeAsync();
-            Console.WriteLine($"Bot ulandi: @{me.Username}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine("Xato (token yoki internet?): " + ex.Message);
-            Console.ReadLine();
-            return;
-        }
+            AllowedUpdates = Array.Empty<UpdateType>() 
+        };
 
-        var options = new ReceiverOptions { ThrowPendingUpdates = true };
+        Console.WriteLine("Bot ishga tushdi... Xabarlarni kutmoqdaman.");
 
-        bot.StartReceiving(
-            HandleUpdateAsync,
-            HandleErrorAsync,
-            options
+        botClient.StartReceiving(
+            updateHandler: HandleUpdateAsync,
+            pollingErrorHandler: HandlePollingErrorAsync,
+            receiverOptions: receiverOptions,
+            cancellationToken: cts.Token
         );
 
-        Console.WriteLine("Bot ishlamoqda... Enter bosib to‘xtat");
-        Console.ReadLine();
+      
+        await Task.Delay(-1); 
     }
 
-    static async Task HandleUpdateAsync(ITelegramBotClient botClient, Update update, CancellationToken ct)
+    
+    static async Task HandleUpdateAsync(ITelegramBotClient botClient, Update update, CancellationToken cancellationToken)
     {
-        if (update.Message?.Text is string text)
-        {
-            Console.WriteLine($"Yozildi: {text}");
-            await botClient.SendTextMessageAsync(update.Message.Chat.Id, text, cancellationToken: ct);
-        }
+       
+        if (update.Message is not { Text: { } messageText })
+            return;
+
+        var chatId = update.Message.Chat.Id;
+        var firstName = update.Message.Chat.FirstName;
+
+      
+        Console.WriteLine($"{firstName} yozdi: {messageText}");
+
+  
+        await botClient.SendTextMessageAsync(
+            chatId: chatId,
+            text: messageText,
+            cancellationToken: cancellationToken);
     }
 
-    static Task HandleErrorAsync(ITelegramBotClient botClient, Exception ex, CancellationToken ct)
+
+    static Task HandlePollingErrorAsync(ITelegramBotClient botClient, Exception exception, CancellationToken cancellationToken)
     {
-        Console.WriteLine($"Xato: {ex.Message}");
+        Console.WriteLine($"Xatolik yuz berdi: {exception.Message}");
         return Task.CompletedTask;
     }
 }

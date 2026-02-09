@@ -16,3 +16,4 @@ C:\Users\Murodali\RiderProjects\MurodEchoBot\MurodEchoBot\obj\Debug\net8.0\Murod
 C:\Users\Murodali\RiderProjects\MurodEchoBot\MurodEchoBot\bin\Debug\net8.0\Newtonsoft.Json.dll
 C:\Users\Murodali\RiderProjects\MurodEchoBot\MurodEchoBot\bin\Debug\net8.0\Telegram.Bot.dll
 C:\Users\Murodali\RiderProjects\MurodEchoBot\MurodEchoBot\obj\Debug\net8.0\MurodEch.FAECD15C.Up2Date
+C:\Users\Murodali\RiderProjects\MurodEchoBot\MurodEchoBot\obj\Debug\net8.0\MurodEchoBot.sourcelink.json
