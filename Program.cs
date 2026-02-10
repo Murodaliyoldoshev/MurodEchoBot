@@ -47,7 +47,7 @@ class Program
 
       
         Console.WriteLine($"{firstName} yozdi: {messageText}");
-
+        Console.WriteLine();
   
         await botClient.SendTextMessageAsync(
             chatId: chatId,

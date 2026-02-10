@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MurodEchoBot")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3676fa2ed84364bedb2e4b575acb05d2c56d0c7e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fb9aca6dce53c9ec54952642992600d700781cf9")]
 [assembly: System.Reflection.AssemblyProductAttribute("MurodEchoBot")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MurodEchoBot")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
