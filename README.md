@@ -11,5 +11,5 @@ Bu loyiha Milestone 1 talablari asosida yaratilgan oddiy Echo bot hisoblanadi.
 ###  Foydalanish Usage
 1. Dasturni ishga tushiring (Run).
 2. Telegram orqali botga xohlagan matningizni yozing.
-3. Bot sizga "Siz yozdingiz: [matn]" deb javob qaytaradi.
+3. Bot sizga nima [matn] yozsangiz ushani qaytaradi.
 
